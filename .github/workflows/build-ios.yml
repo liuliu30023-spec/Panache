@@ -1,6 +1,6 @@
 name: Build iOS IPA (unsigned)
 permissions:
-  contents: read
+  contents: write
 on:
   workflow_dispatch:
 jobs:
@@ -32,3 +32,8 @@ jobs:
         with:
           name: panache-ios-ipa
           path: Panache-unsigned.ipa
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ipa-v1
+          name: Panache iOS IPA
+          files: Panache-unsigned.ipa
